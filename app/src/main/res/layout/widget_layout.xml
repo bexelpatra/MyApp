@@ -5,16 +5,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
-    >
+    android:padding="4dp"
+    android:background="@color/widget_background">
 
+    <!-- Save Button Container -->
     <FrameLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp">
 
         <LinearLayout
             android:id="@+id/saveButton"
-            android:layout_width="165dp"
-            android:layout_height="70dp"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:minHeight="48dp"
             android:orientation="horizontal"
             android:gravity="center"
             android:background="@drawable/widget_button_background"
@@ -22,37 +27,43 @@
             android:focusable="true">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="1dp"
-                android:src="@drawable/marker_p" />
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/marker_p"
+                android:contentDescription="위치 저장" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="위치저장"
-                android:textColor="#58438d"
-                android:textSize="23sp"
+                android:textColor="@color/widget_text"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-medium"
                 android:textStyle="bold"/>
         </LinearLayout>
 
         <ProgressBar
             android:id="@+id/saveProgressBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_gravity="center"
+            android:indeterminateTint="@color/primary"
             android:visibility="gone"/>
-
     </FrameLayout>
 
+    <!-- Start Button Container -->
     <FrameLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp">
 
         <LinearLayout
             android:id="@+id/startButton"
-            android:layout_width="165dp"
-            android:layout_height="70dp"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:minHeight="48dp"
             android:background="@drawable/widget_button_background"
             android:clickable="true"
             android:focusable="true"
@@ -61,29 +72,35 @@
             android:visibility="visible">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="1dp"
-                android:src="@drawable/start_p"/>
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/start_p"
+                android:contentDescription="자동 저장 시작"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="자동저장"
-                android:textColor="#58438d"
-                android:textSize="23sp"
+                android:textColor="@color/widget_text"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-medium"
                 android:textStyle="bold"/>
         </LinearLayout>
     </FrameLayout>
 
+    <!-- Stop Button Container -->
     <FrameLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_margin="4dp">
 
         <LinearLayout
             android:id="@+id/stopButton"
-            android:layout_width="165dp"
-            android:layout_height="70dp"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:minHeight="48dp"
             android:background="@drawable/widget_button_background"
             android:clickable="true"
             android:focusable="true"
@@ -92,25 +109,28 @@
             android:visibility="gone">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="1dp"
-                android:src="@drawable/stop_p"/>
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/stop_p"
+                android:contentDescription="자동 저장 중지"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="자동저장"
-                android:textColor="#58438d"
-                android:textSize="23sp"
+                android:textColor="@color/widget_text"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-medium"
                 android:textStyle="bold"/>
         </LinearLayout>
 
         <ProgressBar
             android:id="@+id/stopProgressBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_gravity="center"
+            android:indeterminateTint="@color/primary"
             android:visibility="gone"/>
     </FrameLayout>
 

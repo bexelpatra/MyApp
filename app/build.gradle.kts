@@ -53,9 +53,10 @@ chaquopy {
     }
 }
 dependencies {
-    // https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-play-services
-    runtimeOnly("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
-    runtimeOnly("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+    // Coroutines for async operations
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
 // https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk18on
     implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
 // https://mvnrepository.com/artifact/commons-codec/commons-codec

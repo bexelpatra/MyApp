@@ -1,16 +1,22 @@
+@import url('variables.css');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
 html, body {
     -webkit-tap-highlight-color: transparent;
-    height: 97%;
-    width: 98%;
-    position: absolute;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
 }
 
 .font-style-w {
-    font-family: "Stylish", serif;
+    font-family: var(--font-family);
     font-weight: 500;
-    font-style: normal;
-    font-size: 20px;
-    color: #58438d;
+    font-size: var(--font-size-lg);
+    color: var(--color-primary-dark);
     text-decoration: none;
 }
 
@@ -32,137 +38,182 @@ img {
 #mainDiv {
     width: 100%;
     display: flex;
-    /*justify-content: space-around;*/
     flex-direction: column;
     align-items: center;
-    padding-top: 30px;
+    padding: var(--spacing-lg) var(--spacing-md);
+    box-sizing: border-box;
 }
 
 #page1, #page2, #page3, #page4 {
-    width: 85%;
+    width: 90%;
+    max-width: 400px;
     text-align: center;
-    padding: 10px;
-    background-color: #654e9f41;
-    border-radius: 12px;
-    box-shadow: 0px 0px 5px 5px #654e9f15;
-    margin-bottom: 20px
+    padding: var(--spacing-md);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#page1:active, #page2:active, #page3:active, #page4:active {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-sm);
 }
 
 #tab1_map {
     height: 88%;
     width: 99%;
-    border-radius: 12px; /* 둥근 모서리 */
-    border: 2px solid #58438d;
-    box-shadow: 0 0 5px 5px #654e9f23;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-sm);
 }
+
 #tab2_map {
     height: 81%;
     width: 99%;
-    border-radius: 12px; /* 둥근 모서리 */
-    border: 2px solid #58438d;
-    box-shadow: 0 0 5px 5px #654e9f23;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-sm);
 }
+
 #tab3_map {
-    border-radius: 12px; /* 둥근 모서리 */
-    border: 2px solid #58438d;
-    box-shadow: 0 0 5px 5px #654e9f23;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-sm);
 }
 
-
-/* 버튼 스타일 정의 */
+/* Button styles */
 .button {
-    background-color: #654e9fb2;
+    background-color: var(--color-primary);
     border: none;
-    color: white;
-    padding: 10px 20px;
+    color: var(--color-text-on-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
     text-align: center;
     text-decoration: none;
     display: inline-block;
-    font-family: "Stylish", serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.3rem;
-    margin: 4px 2px;
-    transition-duration: 0.2s;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: var(--font-size-md);
+    margin: var(--spacing-xs);
     cursor: pointer;
-    border-radius: 12px; /* 둥근 모서리 */
-    box-shadow: 0 0 5px 5px #654e9f23;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    min-height: 48px;
+    min-width: 48px;
 }
+
 .button:active {
-    background-color: #58438d;
-    color: white;
+    background-color: var(--color-primary-dark);
+    transform: scale(0.95);
 }
 
-/* Text 스타일 정의 */
+.button:disabled {
+    background-color: var(--color-text-hint);
+    cursor: not-allowed;
+}
+
+.button--success {
+    background-color: var(--color-success);
+}
+
+.button--error {
+    background-color: var(--color-error);
+}
+
+/* Text input styles */
 .text-input {
-    border: 2px solid #654e9fb2; /* 테두리 색상 */
-    color: #333; /* 텍스트 색상 */
-    padding: 10px 20px;
-    border-radius: 25px; /* 둥근 모서리 */
-    font-family: "Stylish", serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 16px;
-    outline: none; /* 포커스 시 생기는 기본 테두리 제거 */
-    transition: border 0.3s ease;
-    box-shadow: 0 0 5px 5px #654e9f23;
-}
-.text-input:focus {
-    border-color: #58438d; /* 포커스 시 테두리 색상 변경 */
+    border: 2px solid var(--color-primary-light);
+    color: var(--color-text-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    outline: none;
+    transition: border-color var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    background-color: var(--color-surface);
 }
 
-/* TextArea 스타일 정의 */
+.text-input:focus {
+    border-color: var(--color-primary);
+}
+
+/* Textarea styles */
 textarea {
-    width: 80%;
-    height: 30px;
-    border-radius: 7px;
-    border: solid 2px #654e9fb2;
-    transition: width 0.3s ease, height 0.3s ease;
-    outline-color: #58438d;
-    resize: none;
-    box-shadow: 0 0 5px 5px #654e9f23;
+    width: 90%;
+    min-height: 48px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary-light);
+    padding: var(--spacing-sm);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    resize: vertical;
+    box-shadow: var(--shadow-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    transition: border-color var(--transition-normal), height var(--transition-normal);
+    outline: none;
 }
+
 textarea:focus {
-    width: 95%;
-    height: 200px;
-    font-size: 1.2rem;
+    border-color: var(--color-primary);
+    min-height: 150px;
 }
+
 textarea::placeholder {
-    color: #654e9fb2;
-    font-family: "Stylish", serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.2rem;
-    padding-top: 3px;  /* 수직 중앙 정렬 */
-    padding-left: 10px;  /* 왼쪽 여백 */
+    color: var(--color-text-hint);
 }
 
 h3, p, label {
-    font-family: "Stylish", serif;
-    font-style: normal;
+    font-family: var(--font-family);
+    color: var(--color-text-primary);
 }
 
+/* Page animations */
 .page-forwards {
-  animation: changeb 0.5s ease forwards;
+    animation: slideIn 0.3s ease forwards;
 }
+
 .page-rewards {
-  animation: changef 0.5s ease forwards;
+    animation: slideOut 0.3s ease forwards;
 }
-@keyframes changef {
-  from {
-    transform: translateX(100%);
-    visibility: visible;
-  }
-  to {
-    transform: translateX(0%);
-  }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
-@keyframes changeb {
-  from {
-    transform: translateX(-100%);
-    visibility: visible;
-  }
-  to {
-    transform: translateX(0%);
-  }
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* Loading spinner */
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--color-primary-light);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }

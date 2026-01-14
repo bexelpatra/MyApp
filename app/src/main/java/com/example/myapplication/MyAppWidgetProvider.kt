@@ -118,60 +118,15 @@ class MyAppWidgetProvider : AppWidgetProvider() {
     }
 
     private fun handleSaveLocation(context: Context, appWidgetManager: AppWidgetManager, remoteViews: RemoteViews, type: String) {
-        try {
-            if (type == "1") {
-                remoteViews.setViewVisibility(R.id.saveProgressBar, View.VISIBLE)
-                remoteViews.setViewVisibility(R.id.saveButton, View.INVISIBLE)
-            } else {
-                remoteViews.setViewVisibility(R.id.stopProgressBar, View.VISIBLE)
-                remoteViews.setViewVisibility(R.id.stopButton, View.INVISIBLE)
-            }
+        // Use WidgetStateManager for coroutine-based save with timeout and deduplication
+        val started = WidgetStateManager.executeSave(context, type) { state ->
+            WidgetStateManager.updateWidgetUI(context, remoteViews, state, type)
+        }
 
-            appWidgetManager.updateAppWidget(ComponentName(context, MyAppWidgetProvider::class.java), remoteViews)
-
-            Thread {
-                try {
-                    val webAppInterface = WebAppInterface(context, FileIO())
-                    val jsonData = JSONObject().apply {
-                        put("data", JSONObject().apply {
-                            put("time", SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(Date()))
-                            if (type == "1") {
-                                put("memo", "홈 위젯 저장")
-                            }
-                        })
-                        put("type", type)
-                    }
-                    val returnValue = webAppInterface.save(jsonData.toString())
-                } catch (e: Exception) {
-                    Handler(Looper.getMainLooper()).post {
-                        Toast.makeText(context, "위치 저장 실패", Toast.LENGTH_SHORT).show()
-                    }
-                    Log.e("WidgetError", "Error saving data : ${e.message}")
-                } finally {
-                    if (type == "1") {
-                        remoteViews.setViewVisibility(R.id.saveProgressBar, View.GONE)
-                        remoteViews.setViewVisibility(R.id.saveButton, View.VISIBLE)
-                    } else {
-                        remoteViews.setViewVisibility(R.id.stopProgressBar, View.GONE)
-                        remoteViews.setViewVisibility(R.id.stopButton, View.VISIBLE)
-                    }
-                    appWidgetManager.updateAppWidget(ComponentName(context, MyAppWidgetProvider::class.java), remoteViews)
-                }
-            }.start()
-        } catch (e: Exception) {
-            Log.e("WidgetError", "Error in widget update: ${e.message}")
-            // Reset UI state in case of error
-            if(type == "1") {
-                remoteViews.setViewVisibility(R.id.saveProgressBar, View.GONE)
-                remoteViews.setViewVisibility(R.id.saveButton, View.VISIBLE)
-            } else {
-                remoteViews.setViewVisibility(R.id.stopProgressBar, View.GONE)
-                remoteViews.setViewVisibility(R.id.stopButton, View.VISIBLE)
-            }
-            appWidgetManager.updateAppWidget(ComponentName(context, MyAppWidgetProvider::class.java), remoteViews)
-
+        if (!started) {
+            // Save already in progress - show toast
             Handler(Looper.getMainLooper()).post {
-                Toast.makeText(context, "위치 저장 실패", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "저장 중입니다...", Toast.LENGTH_SHORT).show()
             }
         }
     }

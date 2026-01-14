@@ -16,20 +16,25 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.*
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
 
 class LocationService : Service() {
     private var handler: Handler? = null
     private var runnable: Runnable? = null
     private lateinit var wakeLock: PowerManager.WakeLock
+    private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     companion object {
         const val CHANNEL_ID = "LocationServiceChannel"
         const val NOTIFICATION_ID = 1
+        private const val SAVE_TIMEOUT_MS = 15000L  // 15 second timeout for background saves
     }
 
     override fun onCreate() {
@@ -59,7 +64,10 @@ class LocationService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        // Perform final save before stopping
         saveLocation()
+        // Cancel any pending coroutines
+        serviceScope.cancel()
         updateWidgets()
         if (wakeLock.isHeld) {
             wakeLock.release()
@@ -95,16 +103,36 @@ class LocationService : Service() {
     }
 
     private fun saveLocation() {
-        Thread {
-            val webAppInterface = WebAppInterface(this, FileIO())
-            val jsonData = JSONObject().apply {
-                put("data", JSONObject().apply {
-                    put("time", SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(Date()))
-                })
-                put("type", "0")
+        serviceScope.launch {
+            try {
+                val result = withTimeout(SAVE_TIMEOUT_MS) {
+                    withContext(Dispatchers.IO) {
+                        val webAppInterface = WebAppInterface(this@LocationService, FileIO())
+                        val jsonData = JSONObject().apply {
+                            put("data", JSONObject().apply {
+                                put("time", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+                                    .format(Date()))
+                            })
+                            put("type", "0")
+                        }
+                        webAppInterface.saveWithResult(jsonData.toString())
+                    }
+                }
+
+                when (result) {
+                    is SaveResult.Success -> {
+                        Log.d("LocationService", "Location saved successfully")
+                    }
+                    is SaveResult.Error -> {
+                        Log.w("LocationService", "Failed to save location: ${result.getLocalizedMessage()}")
+                    }
+                }
+            } catch (e: TimeoutCancellationException) {
+                Log.e("LocationService", "Save timeout exceeded")
+            } catch (e: Exception) {
+                Log.e("LocationService", "Error saving location", e)
             }
-            webAppInterface.save(jsonData.toString())
-        }.start()
+        }
     }
 
     private fun checkLocationPermission(): Boolean {

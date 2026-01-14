@@ -10,10 +10,16 @@ import android.location.LocationRequest
 import android.os.Build
 import android.webkit.JavascriptInterface
 import android.widget.Toast
-//import com.chaquo.python.Python
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.TimeoutCancellationException
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
@@ -102,6 +108,71 @@ class WebAppInterface(private val context:Context, io :FileIO) {
 
         dataObject.put("type", type)
         fileIo.writeFileCrypto(fileName,dataObject)
+    }
+
+    /**
+     * Coroutine-based save with proper timeout and error handling.
+     * Used by WidgetStateManager for widget saves.
+     *
+     * @param data JSON string containing save data
+     * @return SaveResult indicating success or specific error type
+     */
+    @SuppressLint("MissingPermission")
+    suspend fun saveWithResult(data: String): SaveResult {
+        return withContext(Dispatchers.IO) {
+            try {
+                val origin = JSONObject(data)
+                val dataObject = origin.getJSONObject("data")
+                val type = origin.getString("type")
+
+                // Get location with 5-second timeout
+                var location = getLocationWithTimeout(5000L)
+
+                // Retry once for type="0" (background save) if location failed
+                if (location == null && type == "0") {
+                    kotlinx.coroutines.delay(1000)
+                    location = getLocationWithTimeout(5000L)
+                }
+
+                if (location != null) {
+                    dataObject.put("lat", location.latitude.toString())
+                    dataObject.put("lon", location.longitude.toString())
+                    saveLocation(origin)
+                    SaveResult.Success(origin.toString())
+                } else {
+                    SaveResult.Error.LocationUnavailable
+                }
+            } catch (e: TimeoutCancellationException) {
+                SaveResult.Error.LocationTimeout
+            } catch (e: SecurityException) {
+                SaveResult.Error.PermissionDenied
+            } catch (e: IOException) {
+                SaveResult.Error.StorageError
+            } catch (e: Exception) {
+                SaveResult.Error.Unknown(e.message)
+            }
+        }
+    }
+
+    /**
+     * Gets current location with timeout using coroutines.
+     *
+     * @param timeoutMs Timeout in milliseconds
+     * @return Location or null if failed/timeout
+     */
+    @SuppressLint("MissingPermission")
+    private suspend fun getLocationWithTimeout(timeoutMs: Long): android.location.Location? {
+        return try {
+            withTimeout(timeoutMs) {
+                val fusedClient = LocationServices.getFusedLocationProviderClient(context)
+                fusedClient.getCurrentLocation(
+                    Priority.PRIORITY_HIGH_ACCURACY,
+                    null
+                ).await()
+            }
+        } catch (e: Exception) {
+            null
+        }
     }
 
     // "time":"2024-11-08","type":0"
