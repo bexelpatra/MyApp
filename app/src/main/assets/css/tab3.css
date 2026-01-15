@@ -73,13 +73,14 @@ tr:hover {
     position:absolute;
     z-index:1000;
     width:96dvw;
-    height:36dvh;
 }
 .top75dvh{
     top:75dvh;
+    height:25dvh;
 }
 .top40dvh{
     top:40dvh;
+    height:60dvh;
 }
 .tab3-bottom-map-list-container {
     position: relative;
